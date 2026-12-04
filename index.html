@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d14" />
+  <meta name="description" content="Subash Rahul — final-year CSE AI & ML student, assistant chess coach, aspiring entrepreneur and content writer." />
+  <title>Subash Rahul | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d14; --panel: #121622; --panel2: #171d2b; --text: #f4f6fb;
+      --muted: #a6afc2; --line: rgba(255,255,255,.10); --accent: #9b8cff;
+      --accent2: #63d8c6; --gold: #f3c879; --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; color: var(--text); background:
+      radial-gradient(ellipse at 80% 0%, rgba(115,93,220,.18), transparent 34rem),
+      radial-gradient(ellipse at 0% 45%, rgba(45,170,153,.08), transparent 30rem), var(--bg);
+      font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px); background: rgba(11,13,20,.78); border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font: 700 1.08rem "Space Grotesk",sans-serif; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display:flex; gap:24px; align-items:center; color:var(--muted); font-size:.88rem; }
+    .nav-links a:hover { color:var(--text); }
+    .menu { display:none; background:none; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+    .hero { padding: 104px 0 88px; display:grid; grid-template-columns: 1.25fr .75fr; gap:60px; align-items:center; }
+    .eyebrow { color:var(--accent2); text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:700; }
+    h1,h2,h3 { font-family:"Space Grotesk",sans-serif; line-height:1.12; letter-spacing:-.045em; }
+    h1 { font-size:clamp(3rem,7vw,5.6rem); margin:18px 0 18px; }
+    h1 span { color:var(--accent); }
+    .hero-copy { max-width:650px; color:var(--muted); font-size:1.08rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:12px; font-weight:700; font-size:.92rem; border:1px solid var(--line); transition:.2s; cursor:pointer; }
+    .btn.primary { background:var(--accent); color:#11101c; border-color:transparent; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn.secondary:hover { border-color:var(--accent); }
+    .hero-card { background:linear-gradient(145deg,rgba(155,140,255,.17),rgba(99,216,198,.06)); border:1px solid rgba(183,171,255,.2); border-radius:26px; padding:28px; box-shadow:0 25px 80px rgba(0,0,0,.22); }
+    .profile-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 18px;
+      display: block;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .hero-card h3 { font-size:1.4rem; margin:0 0 8px; }
+    .hero-card p { color:var(--muted); margin:0; }
+    .mini-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+    .tag { border:1px solid var(--line); background:rgba(255,255,255,.035); color:#d8dced; border-radius:99px; padding:6px 10px; font-size:.77rem; }
+    section { padding:76px 0; border-top:1px solid var(--line); }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:30px; }
+    .section-head h2 { font-size:clamp(2rem,4vw,3rem); margin:8px 0 0; }
+    .section-head p { color:var(--muted); max-width:470px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018)); border:1px solid var(--line); border-radius:20px; padding:25px; }
+    .card h3 { font-size:1.2rem; margin:0 0 12px; letter-spacing:-.025em; }
+    .card p { color:var(--muted); margin:0; }
+    .pill-list { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .pill { padding:8px 12px; border-radius:10px; background:rgba(155,140,255,.1); color:#d8d0ff; font-size:.86rem; }
+    .timeline { display:grid; gap:14px; }
+    .timeline-item { display:grid; grid-template-columns: 175px 1fr; gap:22px; padding:23px 25px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.025); }
+    .timeline-label { color:var(--accent2); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+    .timeline-item h3 { margin:0 0 8px; font-size:1.18rem; }
+    .timeline-item p { margin:0; color:var(--muted); }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+    .project-icon { width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(99,216,198,.12);color:var(--accent2);font-size:1.2rem; }
+    .project-type { color:var(--muted); font-size:.78rem; }
+    .metric { color:var(--gold); font:700 2.25rem "Space Grotesk"; margin:12px 0 2px; }
+    .metric-caption { color:var(--muted); font-size:.83rem; }
+    .interest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .interest { min-height:180px; }
+    .interest .symbol { color:var(--accent); font-size:1.55rem; margin-bottom:18px; }
+    .contact { background:linear-gradient(135deg,rgba(155,140,255,.12),rgba(99,216,198,.07)); border:1px solid rgba(183,171,255,.2); border-radius:24px; padding:34px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .contact h2 { font-size:clamp(2rem,4vw,3rem); margin:8px 0 10px; }
+    .contact p { color:var(--muted); margin:0; max-width:540px; }
+    footer { padding:28px 0 40px; color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; gap:20px; }
+    .note { color:#8490a6; font-size:.8rem; margin-top:18px; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; gap:34px; padding:76px 0 62px; }
+      .hero-card { max-width:520px; }
+      .section-head { display:block; }
+      .section-head p { margin-top:14px; }
+      .interest-grid { grid-template-columns:1fr 1fr; }
+      .contact { display:block; }
+      .contact .btn { margin-top:22px; }
+    }
+    @media (max-width:620px) {
+      .wrap { width:min(100% - 30px,var(--max)); }
+      .menu { display:block; }
+      .nav-links { display:none; position:absolute; top:71px; left:0; right:0; padding:18px 22px 22px; background:#10131d; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .nav-links.open { display:flex; }
+      .about-grid,.project-grid,.interest-grid { grid-template-columns:1fr; }
+      .timeline-item { grid-template-columns:1fr; gap:8px; }
+      section { padding:58px 0; }
+      .contact { padding:26px; }
+      footer { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} .reveal{opacity:1;transform:none;transition:none} *{transition:none!important} }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">SUBASH<span>.</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="wrap hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Portfolio · 2026</div>
+        <h1>Hi, I'm<br><span>Subash Rahul.</span></h1>
+        <p class="hero-copy">A final-year Computer Science student focused on AI &amp; Machine Learning, an Assistant Chess Coach, an aspiring entrepreneur and a content writing enthusiast. I enjoy learning, building ideas and turning opportunities into real-world experiences.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#experience">Explore my journey</a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card reveal">
+        <img class="profile-photo" src="assets/subash-chess-portrait.webp" alt="Subash Rahul playing chess at a chess event">
+        <h3>Technology × Chess × Business</h3>
+        <p>Curious by nature. Driven by learning. Interested in creating value through technology, coaching and entrepreneurship.</p>
+        <div class="mini-tags">
+          <span class="tag">VIT Bhopal</span><span class="tag">CSE · AI &amp; ML</span><span class="tag">Chess Coach</span><span class="tag">Entrepreneurial mindset</span>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">A little about me</div><h2>More than one path.<br>One curious mind.</h2></div>
+          <p>I bring together technical learning, coaching, business initiative and communication. I value practical experience and enjoy exploring ideas beyond the classroom.</p>
+        </div>
+        <div class="about-grid">
+          <article class="card reveal">
+            <h3>Education</h3>
+            <p><strong style="color:var(--text)">VIT Bhopal University</strong><br>B.Tech in Computer Science and Engineering, specialization in Artificial Intelligence &amp; Machine Learning. Final year.</p>
+          </article>
+          <article class="card reveal">
+            <h3>What I bring</h3>
+            <p>Adaptability, communication, a willingness to take initiative, and experience working with people through chess coaching and a small service venture.</p>
+            <div class="pill-list"><span class="pill">Communication</span><span class="pill">Content writing</span><span class="pill">Coaching</span><span class="pill">Business coordination</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Experience & initiative</div><h2>Learning by doing.</h2></div>
+          <p>Experiences that have helped me build communication, coordination, teaching and entrepreneurial skills.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-label">Current role</div>
+            <div><h3>Assistant Chess Coach</h3><p>Working with a chess academy to support students as they learn and improve. This role helps me develop teaching, patience, communication and the ability to explain ideas clearly.</p></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-label">Entrepreneurship</div>
+            <div><h3>Co-Founder · Zero-Investment Cab Service</h3><p>Started a cab coordination service with a friend, connecting people who needed transportation with cab providers. Built the service without upfront investment and generated approximately ₹10,000.</p><div class="metric">₹10,000</div><div class="metric-caption">Amount generated through the venture · revenue/profit basis not specified</div></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-label">Independent interest</div>
+            <div><h3>Content Writing</h3><p>Interested in creating clear, engaging content and communicating ideas effectively across different topics and audiences.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Selected work</div><h2>Projects & ventures.</h2></div>
+          <p>A snapshot of technical and practical work. More projects and details can be added as they are ready to share.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card reveal">
+            <div class="project-top"><div class="project-icon">⌘</div><span class="project-type">AI · Cloud · DevOps</span></div>
+            <h3>SentinelOps AI</h3>
+            <p>A project exploring AI-assisted DevOps workflows, including monitoring and self-healing support for GitHub pull-request processes. The project work has involved AWS services and an AI model integration.</p>
+            <div class="pill-list"><span class="pill">AWS</span><span class="pill">CloudWatch</span><span class="pill">Lambda</span><span class="pill">Bedrock</span><span class="pill">GitHub</span></div>
+          </article>
+          <article class="card reveal">
+            <div class="project-top"><div class="project-icon">↗</div><span class="project-type">Business · Operations</span></div>
+            <h3>Cab Service Venture</h3>
+            <p>A zero-investment service venture co-started with a friend to help customers find cab transportation when they needed it. Focused on coordination and connecting demand with available providers.</p>
+            <div class="pill-list"><span class="pill">Customer coordination</span><span class="pill">Problem solving</span><span class="pill">Business initiative</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Beyond academics</div><h2>Interests & future goals.</h2></div>
+          <p>The interests that keep me learning and shape the direction I want to take next.</p>
+        </div>
+        <div class="interest-grid">
+          <article class="card interest reveal"><div class="symbol">♟</div><h3>Chess & coaching</h3><p>Helping students learn chess and working towards my long-term goal of starting my own chess academy.</p></article>
+          <article class="card interest reveal"><div class="symbol">◈</div><h3>Financial markets</h3><p>Exploring financial markets and part-time options trading as a personal learning interest.</p></article>
+          <article class="card interest reveal"><div class="symbol">✍</div><h3>Writing & communication</h3><p>Enjoying content writing, expressing ideas and making information easier to understand.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div><div class="eyebrow">Let's connect</div><h2>Have an idea or opportunity?</h2><p>I'm open to connecting with people working across technology, chess, business and content. Add your preferred contact details and profile links here before publishing.</p></div>
+          <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+        </div>
+        <p class="note">Before publishing: replace the sample email address with your real email and add your LinkedIn, GitHub and resume links.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© <span id="year"></span> Subash Rahul. All rights reserved.</span><span>Designed with curiosity &amp; purpose.</span></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
